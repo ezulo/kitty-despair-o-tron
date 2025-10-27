@@ -1,0 +1,53 @@
+menu "Project Configuration"
+    config ALARM_COOLDOWN_MS
+        int "How long to re-arm after an alarm state."
+        default 5000
+    config ALARM_DURATION_MS
+        int "How long the alarm itself should last (linear actuator on time)."
+        default 500
+    config ALARM_THRESHOLD
+        int "How many detections to enter an alarm state."
+        default 3
+    config BUZZER_ENABLED
+        bool "Enable the buzzer pin."
+        default true
+    config GPIO_AM312_INPUT
+        int "Input pin attached to AM312 PIR sensor."
+        default 17
+    config GPIO_BUZZER
+        int "Output pin attached to active buzzer."
+        default 17
+    config GPIO_LED_PULSE
+        int "Output pin that indicates that the sensor will be read."
+        default 0
+    config GPIO_LED_ALARM
+        int "Output pin that indicates an alarm state."
+        default 16
+    config GPIO_LINEAR_ACTUATOR_POWER
+        int "GPIO pin for switching linear actuator power on/off."
+        default 18
+    config GPIO_LINEAR_ACTUATOR_DIR
+        int "GPIO pin for setting the linear actuator polarity (direction)."
+        default 5
+    config LED_PULSE_ENABLED
+        bool "Enable the pulse LED pin"
+        default true
+    config LED_PULSE_DELAY
+        int "How long (ms) the pulse indicator LED should light up."
+        default 50
+    config LED_ALARM_ENABLED
+        bool "Enable the alarm LED pin"
+        default true
+    config LINEAR_ACTUATOR_DELAY
+        int "How long in ms to allow the linear actuator to extend / retract"
+        default 500
+    config LINEAR_ACTUATOR_ENABLED
+        bool "Enable the linear actuator functionality"
+        default true
+    config PING_DELAY
+        int "Delay (ms) between sensor reads. Must be greater than PULSE_DELAY."
+        default 100
+    config SENSOR_ENABLED
+        bool "Enable the sensor functionality"
+        default true
+endmenu
